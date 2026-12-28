@@ -124,15 +124,27 @@ void main() {
     float roughness = clamp(vMat.y, 0.06, 1.0);
     float emissive = max(vMat.z, 0.0);
 
-    // Subtle procedural micro-grain for asphalt/concrete/terrain to avoid flat surfaces
-    float grain = (hash2(floor(vWorldPos.xz * 2.5)) - 0.5) * 0.045;
-    vec3 baseColor = clamp(vColor + grain * (1.0 - metallic) * (1.0 - min(emissive, 1.0)), 0.0, 1.0);
-
-    // Wet runway / apron darkening & gloss modulation
+    // Procedural micro-grain + concrete/asphalt expansion joint variation for realistic ground planes
+    float grain = (hash2(floor(vWorldPos.xz * 2.5)) - 0.5) * 0.048;
     float isHorizontal = smoothstep(0.88, 0.99, N.y);
+    float seamX = smoothstep(0.06, 0.0, abs(fract(vWorldPos.x * 0.05) - 0.5) - 0.44);
+    float seamZ = smoothstep(0.06, 0.0, abs(fract(vWorldPos.z * 0.05) - 0.5) - 0.44);
+    float jointAO = 1.0 - max(seamX, seamZ) * isHorizontal * 0.08 * (1.0 - metallic);
+    vec3 baseColor = clamp((vColor + grain * (1.0 - metallic) * (1.0 - min(emissive, 1.0))) * jointAO, 0.0, 1.0);
+
+    // Subtle procedural building window grid reflection on tall vertical faces
+    float isVertical = 1.0 - abs(N.y);
+    if (isVertical > 0.85 && vWorldPos.y > 4.0 && metallic > 0.35 && emissive < 0.05) {
+        float winRow = smoothstep(0.28, 0.34, fract(vWorldPos.y * 0.24));
+        float winCol = smoothstep(0.20, 0.28, fract((vWorldPos.x + vWorldPos.z) * 0.16));
+        float winMask = winRow * winCol;
+        baseColor = mix(baseColor, baseColor * 1.28 + vec3(0.06, 0.10, 0.16), winMask * 0.35);
+    }
+
+    // Wet runway / apron darkening & mirror sheen modulation
     float wetAmt = uWetness * isHorizontal * (1.0 - metallic);
-    baseColor *= (1.0 - wetAmt * 0.24);
-    roughness = mix(roughness, 0.14, wetAmt * 0.85);
+    baseColor *= (1.0 - wetAmt * 0.26);
+    roughness = mix(roughness, 0.12, wetAmt * 0.88);
 
     // Fresnel (Schlick)
     vec3 F0 = mix(vec3(0.04), baseColor, metallic);
@@ -141,27 +153,29 @@ void main() {
 
     // Diffuse + GGX-style specular highlight
     float NdotL = max(dot(N, L), 0.0);
-    float specPower = mix(220.0, 8.0, roughness * roughness);
+    float specPower = mix(240.0, 8.0, roughness * roughness);
     float normFactor = (specPower + 8.0) / 25.1327;
-    float spec = pow(max(dot(N, H), 0.0), specPower) * normFactor * 0.18;
+    float spec = pow(max(dot(N, H), 0.0), specPower) * normFactor * 0.20;
 
     vec3 kD = (1.0 - F) * (1.0 - metallic);
-    vec3 direct = (kD * baseColor * 0.85 + F * spec * 1.45) * uSunColor * NdotL;
+    vec3 direct = (kD * baseColor * 0.86 + F * spec * 1.55) * uSunColor * NdotL;
 
-    // Hemisphere ambient / sky GI + ground bounce
+    // Hemisphere ambient / sky GI + soft contact ground AO for buildings, gear & shoes
     float hemi = N.y * 0.5 + 0.5;
-    vec3 ambient = mix(uGroundBounce, uSkyColor, hemi) * baseColor * (0.68 + 0.25 * (1.0 - metallic));
+    float groundAO = mix(0.76, 1.0, smoothstep(0.0, 2.2, vWorldPos.y));
+    if (isHorizontal > 0.9 && vWorldPos.y < 0.25) groundAO = 1.0;
+    vec3 ambient = mix(uGroundBounce, uSkyColor, hemi) * baseColor * (0.68 + 0.25 * (1.0 - metallic)) * groundAO;
 
-    // Metallic sky reflection & wet runway mirror sheen approximation
+    // Metallic sky reflection, clearcoat & wet runway mirror sheen
     vec3 R = reflect(-V, N);
     float skyReflMix = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);
-    vec3 envRefl = mix(uFogColor * 0.65, uSkyColor * 1.38 + uSunColor * pow(max(dot(R, L), 0.0), 32.0) * 0.45, skyReflMix);
-    float clearcoat = smoothstep(0.18, 0.35, 1.0 - roughness) * 0.16;
-    vec3 reflTerm = envRefl * (F + clearcoat) * (1.0 - roughness * 0.78) * (0.60 + metallic * 0.85 + wetAmt * 0.82);
+    vec3 envRefl = mix(uFogColor * 0.65, uSkyColor * 1.42 + uSunColor * pow(max(dot(R, L), 0.0), 36.0) * 0.52, skyReflMix);
+    float clearcoat = smoothstep(0.18, 0.35, 1.0 - roughness) * 0.18;
+    vec3 reflTerm = envRefl * (F + clearcoat) * (1.0 - roughness * 0.78) * (0.62 + metallic * 0.90 + wetAmt * 0.88);
 
-    // Subtle rim light for aircraft readability at night/dusk
-    float rim = pow(1.0 - cosTheta, 3.0) * (0.18 + uNightFactor * 0.24);
-    vec3 rimLight = uSkyColor * rim * (0.5 + metallic * 0.5);
+    // Subtle atmospheric rim light for aircraft silhouette readability at dusk/night
+    float rim = pow(1.0 - cosTheta, 3.0) * (0.20 + uNightFactor * 0.24);
+    vec3 rimLight = mix(uSkyColor, uSunColor, 0.25) * rim * (0.5 + metallic * 0.55);
 
     // Aircraft landing light pool on ground/runway ahead
     vec3 spotLight = vec3(0.0);
@@ -287,17 +301,25 @@ void main() {
         col += vec3(0.85, 0.92, 1.0) * star * twinkle * uNightFactor * smoothstep(0.05, 0.35, dir.y);
     }
 
-    // Procedural high-altitude clouds blended smoothly across sky dome
-    if (dir.y > 0.03 && uCloudCoverage > 0.05) {
+    // Procedural dual-layer clouds (low cumulus + high wispy cirrus) blended smoothly across sky dome
+    if (dir.y > 0.02 && uCloudCoverage > 0.05) {
+        float fade = smoothstep(0.02, 0.20, dir.y);
+        // Wispy cirrus layer
+        vec2 cirrusUv = dir.xz / (dir.y + 0.28) * 2.6 + vec2(uTime * 0.008, -uTime * 0.003);
+        float cHigh = smoothstep(0.54, 0.86, fbm(cirrusUv * vec2(1.4, 0.65))) * 0.32 * fade;
+        vec3 cirrusCol = mix(vec3(0.95, 0.97, 1.0), uSunGlowColor * 1.15, pow(sunDot, 2.0) * 0.5);
+        col = mix(col, cirrusCol, cHigh * (1.0 - uNightFactor * 0.75));
+
+        // Billowing cumulus layer with directional sunlight rim
         vec2 cuv = dir.xz / (dir.y + 0.18) * 1.45 + vec2(uTime * 0.012, uTime * 0.005);
         float n = fbm(cuv);
         float edge = 1.0 - uCloudCoverage * 0.72;
         float cloud = smoothstep(edge - 0.12, edge + 0.28, n);
-        float fade = smoothstep(0.03, 0.22, dir.y);
-        vec3 cloudLit = mix(vec3(0.94, 0.96, 1.0), uSunGlowColor * 1.15, pow(sunDot, 3.0) * 0.45);
-        vec3 cloudDark = mix(uHorizonColor * 0.75, vec3(0.18, 0.23, 0.31), uNightFactor * 0.75 + uCloudCoverage * 0.25);
-        vec3 cloudCol = mix(cloudDark, cloudLit, clamp(0.35 + sunD.y * 0.7 + uLightning * 0.9, 0.15, 1.0));
-        col = mix(col, cloudCol, cloud * fade * clamp(uCloudCoverage * 1.15, 0.0, 0.88));
+        float litGrad = smoothstep(edge - 0.05, edge + 0.35, fbm(cuv + sunD.xz * 0.08));
+        vec3 cloudLit = mix(vec3(0.94, 0.96, 1.0), uSunGlowColor * 1.18, pow(sunDot, 3.0) * 0.48);
+        vec3 cloudDark = mix(uHorizonColor * 0.72, vec3(0.16, 0.21, 0.30), uNightFactor * 0.75 + uCloudCoverage * 0.28);
+        vec3 cloudCol = mix(cloudDark, cloudLit, clamp(0.32 + (1.0 - litGrad) * 0.38 + sunD.y * 0.55 + uLightning * 0.9, 0.16, 1.0));
+        col = mix(col, cloudCol, cloud * fade * clamp(uCloudCoverage * 1.18, 0.0, 0.90));
     }
 
     // Lightning sky glow
@@ -340,26 +362,32 @@ out vec4 fragColor;
 
 void main() {
     vec2 p = vWorldPos.xz;
-    float w1 = cos(p.x * 0.06 + uTime * 1.4) * 0.06;
-    float w2 = sin(p.y * 0.085 - uTime * 1.15) * 0.05;
-    float w3 = cos((p.x + p.y) * 0.19 + uTime * 2.1) * 0.025;
-    vec3 N = normalize(vec3(w1 + w3, 1.0, w2 + w3));
+    // 4-octave directional Gerstner-inspired wave normals
+    float w1 = cos(p.x * 0.055 + p.y * 0.018 + uTime * 1.45) * 0.068;
+    float w2 = sin(p.y * 0.082 - p.x * 0.024 - uTime * 1.18) * 0.056;
+    float w3 = cos((p.x + p.y) * 0.175 + uTime * 2.15) * 0.032;
+    float w4 = sin((p.x * 0.29 - p.y * 0.24) - uTime * 2.85) * 0.018;
+    vec3 N = normalize(vec3(w1 + w3 + w4, 1.0, w2 + w3 - w4));
     vec3 V = normalize(uCamPos - vWorldPos);
     vec3 L = normalize(uSunDir);
     vec3 H = normalize(L + V);
 
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0);
-    vec3 deepWater = vec3(0.02, 0.10, 0.21);
-    vec3 shallowWater = vec3(0.05, 0.24, 0.36);
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.2);
+    vec3 deepWater = vec3(0.015, 0.09, 0.20);
+    vec3 midWater = vec3(0.03, 0.19, 0.32);
+    vec3 shallowWater = vec3(0.06, 0.32, 0.42);
     float distCenter = length(p);
-    vec3 waterBase = mix(shallowWater, deepWater, smoothstep(800.0, 4200.0, distCenter));
+    vec3 waterBase = mix(shallowWater, midWater, smoothstep(700.0, 2200.0, distCenter));
+    waterBase = mix(waterBase, deepWater, smoothstep(2200.0, 5600.0, distCenter));
 
-    // Coastal foam pulse near shoreline radius
-    float foam = smoothstep(0.92, 1.0, sin(distCenter * 0.08 - uTime * 1.8)) * smoothstep(2600.0, 1200.0, distCenter) * 0.18;
+    // Coastal foam pulse + offshore wind whitecaps
+    float coastFoam = smoothstep(0.90, 1.0, sin(distCenter * 0.08 - uTime * 1.8)) * smoothstep(2800.0, 1100.0, distCenter) * 0.22;
+    float whitecap = smoothstep(0.115, 0.165, abs(w1) + abs(w2) + abs(w3)) * 0.16;
 
-    vec3 col = mix(waterBase, uSkyColor * 0.85, clamp(fresnel * 0.78 + 0.08, 0.0, 0.92));
-    float spec = pow(max(dot(N, H), 0.0), 160.0) * 1.65;
-    col += uSunColor * spec + vec3(0.75, 0.86, 0.94) * foam;
+    vec3 col = mix(waterBase, uSkyColor * 0.88, clamp(fresnel * 0.82 + 0.08, 0.0, 0.94));
+    float specBroad = pow(max(dot(N, H), 0.0), 42.0) * 0.22;
+    float specSharp = pow(max(dot(N, H), 0.0), 220.0) * 1.85;
+    col += uSunColor * (specBroad + specSharp) + vec3(0.82, 0.90, 0.96) * (coastFoam + whitecap);
 
     float fogFactor = 1.0 - exp(-pow(length(uCamPos - vWorldPos) * uFogDensity, 1.55));
     col = mix(col, uFogColor, clamp(fogFactor, 0.0, 0.96));

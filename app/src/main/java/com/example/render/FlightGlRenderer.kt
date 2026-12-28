@@ -119,7 +119,21 @@ class FlightGlRenderer(
             )
             val aiSpec = GameCatalogData.aircraftById("a320neo")
             val aiLiv = GameCatalogData.liveryById("crimson_apex")
-            aiJetMesh = AircraftAndHumanMeshes.buildAircraft(aiSpec, aiLiv).airframe
+            val aiSet = AircraftAndHumanMeshes.buildAircraft(aiSpec, aiLiv)
+            aiJetMesh = aiSet.airframe
+            aiSet.gear.dispose()
+            aiSet.fans.dispose()
+            aiSet.flaps.dispose()
+            aiSet.aileronLeft.dispose()
+            aiSet.aileronRight.dispose()
+            aiSet.elevators.dispose()
+            aiSet.rudder.dispose()
+            aiSet.spoilers.dispose()
+            aiSet.cabinInterior.dispose()
+            aiSet.cockpitInterior.dispose()
+            aiSet.yokeLeft.dispose()
+            aiSet.yokeRight.dispose()
+            aiSet.throttleLever.dispose()
             cloudMesh = WorldAndAirportMeshes.buildCloudCluster()
             lightSphere = WorldAndAirportMeshes.buildLightSphere()
             shadowDisc = WorldAndAirportMeshes.buildShadowDisc()
@@ -211,8 +225,14 @@ class FlightGlRenderer(
             drawPbrMesh(pbr, am.staticWorld, modelMat, 1f)
             drawPbrMesh(pbr, am.emissiveLights, modelMat, 1f)
             // Rotating radar dish atop control tower
-            Mat4Util.composeEuler(modelMat, Vec3(-268f, 59.5f, -245f), state.world.elapsedSec * 1.1f, 0f, 0f)
+            Mat4Util.composeEuler(modelMat, Vec3(-268f, 59.8f, -245f), state.world.elapsedSec * 1.1f, 0f, 0f)
             drawPbrMesh(pbr, am.radarDish, modelMat, 1f)
+            // Animated windsock responding to live wind direction & gust flutter
+            val depRHalf = state.depAirport.runwayLengthM.coerceIn(2200f, 4400f) * 0.5f
+            val windFlutter = sin(state.world.elapsedSec * (3.5f + state.world.windSpeedMps * 0.4f)) * 0.08f
+            val droop = (1f - (state.world.windSpeedMps / 16f).coerceIn(0f, 1f)) * 0.45f
+            Mat4Util.composeEuler(modelMat, Vec3(56f, 7.1f, depRHalf - 210f), state.world.windDirRad + windFlutter, -droop, 0f)
+            drawPbrMesh(pbr, am.windsock, modelMat, 1f)
         }
 
         // Destination Airport (ahead along route)
@@ -221,8 +241,13 @@ class FlightGlRenderer(
             Mat4Util.composeEuler(modelMat, dp, 0f, 0f, 0f)
             drawPbrMesh(pbr, am.staticWorld, modelMat, 1f)
             drawPbrMesh(pbr, am.emissiveLights, modelMat, 1f)
-            Mat4Util.composeEuler(modelMat, Vec3(dp.x - 268f, 59.5f, dp.z - 245f), state.world.elapsedSec * 1.1f, 0f, 0f)
+            Mat4Util.composeEuler(modelMat, Vec3(dp.x - 268f, 59.8f, dp.z - 245f), state.world.elapsedSec * 1.1f, 0f, 0f)
             drawPbrMesh(pbr, am.radarDish, modelMat, 1f)
+            val arrRHalf = state.arrAirport.runwayLengthM.coerceIn(2200f, 4400f) * 0.5f
+            val windFlutter = sin(state.world.elapsedSec * (3.5f + state.world.windSpeedMps * 0.4f)) * 0.08f
+            val droop = (1f - (state.world.windSpeedMps / 16f).coerceIn(0f, 1f)) * 0.45f
+            Mat4Util.composeEuler(modelMat, Vec3(dp.x + 56f, dp.y + 7.1f, dp.z + arrRHalf - 210f), state.world.windDirRad + windFlutter, -droop, 0f)
+            drawPbrMesh(pbr, am.windsock, modelMat, 1f)
         }
 
         // 3. Player's Aircraft + Contact Shadow + Parked Boarding Airstairs
@@ -364,8 +389,37 @@ class FlightGlRenderer(
         // Flaps (hinged downward when deployed)
         if (ac.flapDeploy > 0.02f) {
             Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
-            Mat4Util.translate(modelMat, 0f, -ac.flapDeploy * 0.22f, ac.flapDeploy * 0.35f)
+            Mat4Util.translate(modelMat, 0f, -ac.flapDeploy * 0.24f, ac.flapDeploy * 0.36f)
             drawPbrMesh(pbr, am.flaps, modelMat, 1f)
+        }
+
+        // Live Animated Control Surfaces (Ailerons, Elevators, Rudder, Speedbrake Spoilers)
+        val ailAngle = ac.aileronDefl * 26f * MathUtil.DEG_TO_RAD
+        Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+        Mat4Util.translate(modelMat, am.aileronLeftPivot.x, am.aileronLeftPivot.y, am.aileronLeftPivot.z)
+        Mat4Util.rotateAxis(modelMat, ailAngle, 1f, 0f, 0f)
+        drawPbrMesh(pbr, am.aileronLeft, modelMat, 1f)
+
+        Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+        Mat4Util.translate(modelMat, am.aileronRightPivot.x, am.aileronRightPivot.y, am.aileronRightPivot.z)
+        Mat4Util.rotateAxis(modelMat, -ailAngle, 1f, 0f, 0f)
+        drawPbrMesh(pbr, am.aileronRight, modelMat, 1f)
+
+        Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+        Mat4Util.translate(modelMat, am.elevatorPivot.x, am.elevatorPivot.y, am.elevatorPivot.z)
+        Mat4Util.rotateAxis(modelMat, -ac.elevatorDefl * 24f * MathUtil.DEG_TO_RAD, 1f, 0f, 0f)
+        drawPbrMesh(pbr, am.elevators, modelMat, 1f)
+
+        Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+        Mat4Util.translate(modelMat, am.rudderPivot.x, am.rudderPivot.y, am.rudderPivot.z)
+        Mat4Util.rotateAxis(modelMat, ac.rudderDefl * 26f * MathUtil.DEG_TO_RAD, 0f, 1f, 0f)
+        drawPbrMesh(pbr, am.rudder, modelMat, 1f)
+
+        if (ac.spoilerDeploy > 0.02f) {
+            Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+            Mat4Util.translate(modelMat, am.spoilerPivot.x, am.spoilerPivot.y, am.spoilerPivot.z)
+            Mat4Util.rotateAxis(modelMat, -ac.spoilerDeploy * 36f * MathUtil.DEG_TO_RAD, 1f, 0f, 0f)
+            drawPbrMesh(pbr, am.spoilers, modelMat, 1f)
         }
 
         // Landing Gear (scales smoothly into belly as retracted)
@@ -392,7 +446,7 @@ class FlightGlRenderer(
             drawPbrMesh(pbr, am.fans, modelMat, 1f)
         }
 
-        // Interior Cabin & Cockpit when camera is inside or near boarding view
+        // Interior Cabin & Cockpit + Live Animated Yokes/Sidesticks & Throttle Levers
         val inCabin = state.cameraMode == CameraMode.CABIN_WINDOW ||
             state.cameraMode == CameraMode.COCKPIT_WIDE ||
             state.cameraMode == CameraMode.PILOT_EYE ||
@@ -401,6 +455,26 @@ class FlightGlRenderer(
             Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
             drawPbrMesh(pbr, am.cabinInterior, modelMat, 1f)
             drawPbrMesh(pbr, am.cockpitInterior, modelMat, 1f)
+
+            val stickPitch = state.controls.pitchInput * 14f * MathUtil.DEG_TO_RAD
+            val stickRoll = -state.controls.rollInput * 28f * MathUtil.DEG_TO_RAD
+            Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+            Mat4Util.translate(modelMat, am.yokeLeftPivot.x, am.yokeLeftPivot.y, am.yokeLeftPivot.z)
+            Mat4Util.rotateAxis(modelMat, stickPitch, 1f, 0f, 0f)
+            Mat4Util.rotateAxis(modelMat, stickRoll, 0f, 0f, 1f)
+            drawPbrMesh(pbr, am.yokeLeft, modelMat, 1f)
+
+            Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+            Mat4Util.translate(modelMat, am.yokeRightPivot.x, am.yokeRightPivot.y, am.yokeRightPivot.z)
+            Mat4Util.rotateAxis(modelMat, stickPitch, 1f, 0f, 0f)
+            Mat4Util.rotateAxis(modelMat, stickRoll, 0f, 0f, 1f)
+            drawPbrMesh(pbr, am.yokeRight, modelMat, 1f)
+
+            val thrAngle = (22f - state.controls.throttleTarget * 48f) * MathUtil.DEG_TO_RAD
+            Mat4Util.composeEuler(modelMat, compressedPos, ac.yaw, ac.pitch, ac.roll)
+            Mat4Util.translate(modelMat, am.throttlePivot.x, am.throttlePivot.y, am.throttlePivot.z)
+            Mat4Util.rotateAxis(modelMat, thrAngle, 1f, 0f, 0f)
+            drawPbrMesh(pbr, am.throttleLever, modelMat, 1f)
         }
 
         // Aircraft Exterior Lighting (Nav Red/Green, Strobe Flash, Anti-Collision Beacon, Nose Landing Light)
