@@ -1,0 +1,816 @@
+WORLD FLIGHT SIMULATOR 3D
+COMPLETE NEW-PROJECT MASTER DEVELOPMENT PROMPT
+For Google AI Studio Build Mode
+
+PROJECT TYPE:
+Create a brand-new, playable, high-quality 3D commercial passenger
+flight simulator with open-world exploration. This is a fresh project:
+there is no existing codebase to preserve. Build the project from a
+clean foundation, establish a stable architecture, and implement the
+features in verified milestones.
+
+IMPORTANT TECHNOLOGY REALITY:
+Use the technology supported by the current Google AI Studio Build
+environment. If it generates a web application, build a browser-based
+3D game using React, TypeScript and Three.js / React Three Fiber where
+appropriate. Do not pretend that this is a native Unity project.
+Do not claim an Android APK has been created unless an actual supported
+Android build has been produced and verified.
+
+PRIMARY GOAL:
+Deliver a playable game, not a static demo, mockup or collection of
+decorative buttons. Prioritize a complete, stable gameplay loop:
+select airport and aircraft → spawn at airport → explore on foot →
+board aircraft → taxi → take off → fly → approach → land → taxi to gate
+→ let passengers deboard → exit aircraft → save progress.
+
+QUALITY STANDARD:
+The game should aim for convincing commercial aviation visuals and
+believable game-style flight behaviour while remaining performant on
+mid-range Android phones. It is an entertainment simulator, not a
+certified flight-training product.
+
+NON-NEGOTIABLE VISUAL RULE:
+Do not use visible cubes, boxes, capsules, low-detail spheres or crude
+primitive shapes as final human characters, aircraft, cars, buildings,
+trees or other important world assets. Use detailed 3D models or
+carefully constructed procedural geometry with proper proportions,
+materials, textures and lighting. Primitive geometry is permitted only
+for hidden collision helpers, physics proxies or temporary development
+tests, and must not appear as finished gameplay assets.
+
+======================================================================
+SYSTEM 1 — GAME LOOP, MODES AND MAIN MENU
+======================================================================
+
+Create a real playable 3D passenger flight simulator with these modes:
+Free Flight, Airport-to-Airport, Career, Passenger Mode, Free World
+Exploration, Aircraft Selection, Airport Selection, Flight Replay and
+Settings. Every visible menu control must work. Disable or label
+unfinished features instead of presenting fake buttons.
+
+The first complete gameplay loop must be:
+choose aircraft and airport → spawn safely → walk around airport →
+board aircraft → taxi → take off → fly → approach → land → taxi to gate
+→ passengers deboard → exit → save flight.
+
+======================================================================
+SYSTEM 2 — AIRCRAFT FLEET AND EXTERIOR MODELS
+======================================================================
+
+Provide a selectable fleet inspired by commercial narrow-body and
+wide-body airliners, including A320/A350/A380 and 737/777/787-style
+classes. Use fictional liveries unless licensed airline branding is
+available. Each aircraft needs a distinct silhouette, scale, cockpit,
+cabin layout and game flight characteristics.
+
+Models must include correctly proportioned fuselage, nose, cockpit
+windows, passenger windows, doors, wings, winglets, engines, fan
+details, tail, landing gear, wheels, lights and visible control
+surfaces. Do not use a generic model with only its name changed.
+Provide detailed near-camera models and optimized LODs at distance.
+
+======================================================================
+SYSTEM 3 — GAME-ORIENTED FLIGHT PHYSICS
+======================================================================
+
+Implement a consistent entertainment-simulation flight model with
+mass/inertia, thrust, lift, drag, gravity, airspeed, vertical speed,
+pitch, roll, yaw, wind influence and ground contact. Controls should
+have smooth response and sensible limits. Include throttle, aileron,
+elevator, rudder, trim, flaps, spoilers, landing gear, brakes and
+reverse thrust where supported by the selected aircraft.
+
+Support taxi, takeoff roll, climb, cruise, descent, approach, flare,
+touchdown, rollout, taxi-to-gate and shutdown. The aircraft must not
+fly itself unless a clearly indicated game autopilot mode is enabled.
+Keep the model enjoyable and accessible; do not present it as
+certified pilot training or real-world operating guidance.
+
+======================================================================
+SYSTEM 4 — COCKPIT AND INSTRUMENTS
+======================================================================
+
+Create a detailed pilot cockpit with pilot/co-pilot seats, yoke or
+sidestick, throttle quadrant, overhead panel, switches, screens,
+pedestal and readable labels. Include functional simulated PFD, ND,
+engine/system display, navigation/flight information and autopilot
+controls.
+
+Show airspeed, altitude, vertical speed, heading, attitude, engine
+status, fuel, gear and flap status. Instruments, HUD, aircraft model
+and simulation must all read from one shared aircraft state. Cockpit
+switches must change the game state rather than being decorative.
+
+======================================================================
+SYSTEM 5 — CAMERA SYSTEM
+======================================================================
+
+Provide pilot eye view, cockpit wide, chase, above/behind, side, front,
+wing, cabin/passenger window, cinematic, free camera and airport
+observation views where relevant. Use smooth transitions, adjustable
+sensitivity and distance, camera collision and reset-camera recovery.
+The camera must never become detached, inverted or trapped inside
+geometry after a mode switch.
+
+======================================================================
+SYSTEM 6 — PLAYER CHARACTER AND ON-FOOT EXPLORATION
+======================================================================
+
+Create a properly proportioned rigged human player with a detailed
+face, eyes, eyelids, brows, nose, lips, ears, hair, neck, torso, arms,
+hands, legs and feet. Use suitable clothing and believable materials.
+Support first-person and third-person walking, running, turning,
+jumping, sitting and interaction animations.
+
+The player must be able to explore the airport, approach the aircraft,
+board it, walk through the cabin, enter the cockpit, exit after landing
+and explore the destination. Add stable collision, ground contact,
+camera collision and safe spawn points. Never use a blue capsule or
+block character as the final player model.
+
+======================================================================
+SYSTEM 7 — CABIN, PASSENGERS AND BOARDING
+======================================================================
+
+Create a walkable passenger cabin with realistic aisle width, rows of
+seats, overhead bins, windows, lighting, galley and lavatory areas.
+Provide economy/business/first-class layouts when supported by the
+aircraft model.
+
+Passengers should arrive at the gate, board, find an available seat,
+sit during flight and deboard after landing. Include cabin crew and
+announcements. Use varied, fully rigged characters with appropriate
+animations. Handle seat assignment, blocked aisles and NPC pathfinding
+so passengers do not pile up, clip through seats or remain stuck.
+
+Passenger missions should award game currency/XP after successful
+completion. Calculate rewards once per completed mission to prevent
+duplicate payouts.
+
+======================================================================
+SYSTEM 8 — AIRPORT ENVIRONMENTS
+======================================================================
+
+Build detailed airports with terminals, runways, taxiways, aprons,
+hangars, control towers, gates, jet bridges, check-in areas, lounges,
+baggage areas, parking, service roads, runway markings and lighting.
+Include parked aircraft, ground crew and airport service equipment.
+
+Include airport choices inspired by Delhi, Mumbai, Lucknow, Bengaluru,
+Dubai, Heathrow, Changi, JFK, Haneda and Paris CDG. Use accurate
+geographic/layout data only when available and verified. Otherwise
+label the airport as a fictional or approximate representation; do
+not invent precise real-world runway or navigation data.
+
+Airport scenes must have visible ground, sky, distant scenery and
+appropriate lighting. Never show an empty black void as the world.
+
+======================================================================
+SYSTEM 9 — AIRPORT MAP AND FLIGHT PLANNING
+======================================================================
+
+Provide an airport search by name/code, departure and destination
+selection, route preview, approximate distance, estimated game flight
+time and progress. Validate that both airports exist in the game's
+data and that the selected aircraft can use the destination runway
+within the simplified game rules.
+
+Display a clear route line and destination marker. If real route data
+is unavailable, label the route as a game-generated approximation.
+Do not fabricate live flight data.
+
+======================================================================
+SYSTEM 10 — MOBILE FLIGHT CONTROLS
+======================================================================
+
+Create a left virtual flight joystick: forward/back for pitch and
+left/right for roll, with smooth analog response, auto-centering,
+deadzone, sensitivity and optional inversion. Add a separate right
+camera-look joystick.
+
+Provide touch controls for throttle, rudder, flaps, gear, spoilers,
+trim, parking brake, wheel brake, autopilot and engine controls as
+appropriate. Include Beginner, Standard and Advanced layouts; allow
+left/right-handed placement, size, opacity and sensitivity changes.
+Support simultaneous multi-touch and ensure controls do not overlap
+critical UI. Add keyboard/mouse support for desktop testing.
+
+======================================================================
+SYSTEM 11 — WARNING AND ALERT SYSTEM
+======================================================================
+
+Create condition-based simulated alerts such as low altitude, terrain
+proximity, low/high airspeed, stall warning, overspeed, gear
+configuration, flap configuration, engine warning, low fuel, excessive
+bank, windshear, approach reminder and autopilot disconnect.
+
+Use clear red critical, amber caution and green normal states, with
+icons and text as well as colour. Include visual alerts, optional audio
+alerts, history and acknowledge controls. Muting alert audio must not
+hide a critical visual warning. Alerts must trigger and clear from
+actual simulated state, not arbitrary timers.
+
+======================================================================
+SYSTEM 12 — SIMULATED ATC AND RADIO
+======================================================================
+
+Add game-generated Ground, Tower, Departure, Approach and Arrival
+communications. Include taxi, takeoff and landing-related game
+messages, subtitles and optional voice in English and Hindi. Clearly
+label this as fictional in-game ATC, not live air traffic control or
+real-world clearance.
+
+Avoid presenting generated messages as authentic aviation procedure.
+Provide radio volume, subtitle and mute settings. Ensure ATC messages
+match the current game state and do not contradict the selected
+airport, runway or flight phase.
+
+======================================================================
+SYSTEM 13 — AUDIO AND CABIN ANNOUNCEMENTS
+======================================================================
+
+Add original or properly licensed engine start, idle, taxi, takeoff,
+cruise, wind, turbulence, landing gear, flap, touchdown, shutdown,
+airport ambience, passenger and vehicle sounds. Provide cabin
+announcements for welcome, takeoff, turbulence and landing.
+
+Use spatial audio where supported and separate master, engine,
+environment, voice and alert volumes. If an audio asset fails, keep
+the game playable and show no repeated error loop.
+
+======================================================================
+SYSTEM 14 — AIRPORT VEHICLES AND AI TRAFFIC
+======================================================================
+
+Add believable airport buses, baggage tractors, baggage carts, fuel
+trucks, service vans, cars, airport police vehicles and maintenance
+vehicles. Use detailed bodies, wheels, tyres, windows, lights and
+materials, not box-shaped final models.
+
+Add AI aircraft taxiing, arriving, departing and parked where
+performance allows. Vehicles must follow paths, avoid collisions,
+respect designated areas and not block the player's aircraft or
+runway. Clearly distinguish local AI traffic from real multiplayer.
+
+======================================================================
+SYSTEM 15 — WEATHER AND WIND
+======================================================================
+
+Support clear, cloudy, rain, fog and storm-themed game weather, with
+cloud layers, wind direction/strength, visibility and appropriate
+visual effects. Weather may influence the simplified game flight
+model in a consistent, understandable way.
+
+Provide weather presets and a safe fallback if effects are too
+expensive for the device. Avoid sudden impossible changes or visual
+effects that obscure all gameplay information.
+
+======================================================================
+SYSTEM 16 — DAY/NIGHT AND LIGHTING
+======================================================================
+
+Support sunrise, morning, afternoon, sunset, night and dynamic time.
+Use sun/moon lighting, sky colour changes, city lights, airport
+runway/taxiway lights, aircraft navigation lights and cabin lighting.
+Ensure night scenes remain visible and do not become completely black.
+
+======================================================================
+SYSTEM 17 — OPEN-WORLD TERRAIN
+======================================================================
+
+Create a streamed procedural world with terrain chunks, LOD,
+frustum/occlusion culling and safe chunk loading/unloading. Include
+mountains, snow peaks, hills, valleys, forests, jungles, deserts,
+rivers, lakes, waterfalls, islands, coasts, oceans, villages, cities,
+roads, highways and bridges.
+
+Use noise-based terrain with layered detail and natural transitions.
+Maintain a continuous horizon and avoid gaps between chunks. Keep
+collision aligned with visible terrain and prevent the player or
+aircraft falling through unloaded areas.
+
+======================================================================
+SYSTEM 18 — OCEAN, SKY AND ATMOSPHERE
+======================================================================
+
+Create oceans with animated waves, normals, reflections/Fresnel and
+coastal foam where performance allows. Add sky gradients, atmospheric
+haze, fog, cloud layers and optional cloud shadows. Use suitable
+lighting for weather and time of day. Provide lower-cost fallbacks
+for mobile devices.
+
+======================================================================
+SYSTEM 19 — CAREER, MISSIONS AND REWARDS
+======================================================================
+
+Add a career progression with beginner missions, airport-to-airport
+passenger transport, short and long routes, night flights and weather
+challenges. Award XP, currency and achievements for completed game
+objectives. Show mission objectives, progress, completion and rewards.
+
+Avoid rewarding a mission more than once. Store mission completion
+with a unique ID and validate it before paying rewards.
+
+======================================================================
+SYSTEM 20 — AIRCRAFT CONDITION AND MAINTENANCE GAMEPLAY
+======================================================================
+
+Add simplified game-only aircraft condition, fuel, engine condition,
+inspection status, repair and hangar interactions. Use maintenance as
+a management/mission feature, not as real-world aircraft maintenance
+instruction. Prevent a damaged/maintenance aircraft from entering a
+mission until the game state is restored or the player selects
+another aircraft.
+
+======================================================================
+SYSTEM 21 — SIMULATED EMERGENCY AND DIVERSION MISSIONS
+======================================================================
+
+Provide optional fictional game scenarios such as weather diversion,
+airport closure, low-fuel challenge or simulated system warning.
+Keep scenarios non-graphic and clearly fictional. Offer game hints,
+pause/restart and alternate destination selection. Do not present
+these as real-world emergency training.
+
+======================================================================
+SYSTEM 22 — FLIGHT HISTORY AND REPLAY
+======================================================================
+
+Record completed flights, selected aircraft, route, duration, mission
+result and game statistics. Provide a replay using stored flight path
+and key events, with cockpit/external camera options. Handle missing
+or outdated replay data gracefully.
+
+======================================================================
+SYSTEM 23 — AIRCRAFT CUSTOMIZATION
+======================================================================
+
+Allow aircraft selection, fictional liveries, colour schemes and
+cosmetic options. Keep customization separate from flight physics.
+Validate saved selections and use a default livery if an asset is
+missing.
+
+======================================================================
+SYSTEM 24 — SETTINGS AND ACCESSIBILITY
+======================================================================
+
+Provide graphics quality presets, audio settings, control layout,
+sensitivity, camera options, subtitles, language, reduced camera shake
+and UI scale. Persist preferences safely. Make settings changes apply
+immediately where safe and provide a restore-defaults option.
+
+======================================================================
+SYSTEM 25 — USER INTERFACE AND HUD
+======================================================================
+
+Create a clean aviation-inspired interface with main menu, pause
+menu, flight HUD, route panel, warning panel, mission panel, map,
+settings and aircraft selection. Use readable typography, consistent
+spacing and mobile landscape safe areas. Keep critical flight
+information visible without covering touch controls.
+
+All buttons must perform their advertised action. Show loading,
+disabled, success and error states honestly.
+
+======================================================================
+SYSTEM 26 — SAVE AND PROGRESSION
+======================================================================
+
+Save player progress, aircraft selection, airport/route, career,
+currency, achievements, flight history, graphics/audio settings and
+control layout. Use local persistence where available and provide
+recovery if storage is unavailable. Never overwrite valid progress
+with incomplete state. Keep sensitive credentials out of client-side
+storage.
+
+======================================================================
+SYSTEM 27 — GRAPHICS AND MATERIAL QUALITY
+======================================================================
+
+Use physically based materials, correct scale, detailed textures,
+realistic glass/metal/paint/concrete/grass/rock/sand/snow, sensible
+lighting and shadows. Use ambient occlusion, bloom, colour grading,
+anti-aliasing, reflections and depth effects only when performance
+allows. Ensure all important assets have correct proportions and
+silhouettes. Do not rely on post-processing to hide low-quality models.
+
+======================================================================
+SYSTEM 28 — ASSET SOURCING AND FALLBACKS
+======================================================================
+
+Use assets that are available, compatible and properly licensed.
+Record source/license information. Do not invent model URLs or claim
+third-party assets are licensed without checking. If an asset cannot
+be obtained, create a detailed procedural fallback or clearly state
+the limitation. Do not leave broken links, missing textures or blank
+models in the playable scene.
+
+======================================================================
+SYSTEM 29 — MOBILE OPTIMIZATION
+======================================================================
+
+Prioritize mid-range Android performance with adaptive resolution,
+LOD, instancing, texture compression, culling, object pooling and
+sensible limits on NPCs, traffic, shadows and effects. Test touch
+responsiveness, landscape layout, safe areas, memory use and
+orientation changes. Do not claim a specific FPS without measuring it.
+
+======================================================================
+SYSTEM 30 — DEVELOPMENT AND HONEST FEATURE STATUS
+======================================================================
+
+Build in verified stages. Start with a stable playable scene and
+complete one end-to-end gameplay loop before expanding the world.
+Maintain a clear distinction between implemented, partially
+implemented and planned features. Do not create decorative buttons
+for features that do not work. Do not claim real-world airport data,
+multiplayer, native Unity, APK output or full realism unless verified.
+
+======================================================================
+SYSTEM 31 — BUG-FREE ENGINEERING AND PROJECT STABILITY
+======================================================================
+
+Treat stability as a core feature. Do not add more features on top of a
+broken build. Before changing code, inspect the complete project,
+package.json, lockfile, TypeScript configuration, build scripts, scene
+setup, asset paths and existing game state architecture.
+
+MANDATORY ENGINEERING RULES:
+- Keep one authoritative source of truth for aircraft state, player
+  state, world state, mission state and settings.
+- Do not create duplicate game loops, duplicate event listeners,
+  duplicate keyboard handlers or multiple competing physics updates.
+- Use a fixed or semi-fixed physics timestep with a capped delta time.
+  Rendering may use requestAnimationFrame, but physics must not become
+  unstable when frame rate changes or the tab resumes.
+- Clamp invalid values and validate all external/user-controlled data.
+- Prevent NaN, Infinity, undefined transforms, zero-length vectors and
+  invalid rotations from entering the simulation.
+- Use radians/degrees consistently and document conversion boundaries.
+- Use one coordinate convention throughout the game. Document world
+  up-axis, forward-axis, units and aircraft orientation.
+- Separate rendering, simulation, input, UI, audio, save data and asset
+  loading responsibilities.
+- Keep reusable systems modular; avoid giant components and duplicated
+  logic.
+- Use typed interfaces for aircraft definitions, controls, warnings,
+  airports, missions, passengers, save files and settings.
+- Avoid unsafe type casts and suppressing TypeScript errors with
+  `any`, `@ts-ignore` or disabled compiler checks.
+- Do not silently swallow exceptions. Log useful diagnostics in
+  development and show a recoverable message to the player.
+- Remove debug objects, test meshes, temporary lights and development
+  labels from production gameplay.
+- Clean up event listeners, timers, audio nodes, GPU resources,
+  geometries, materials, textures and workers when scenes/unmounts
+  change.
+- Avoid memory leaks when changing airports, aircraft, cameras or
+  terrain chunks.
+- Ensure loading screens have progress, timeout handling, retry and
+  fallback behaviour.
+- Never leave the player staring at a blank/black scene because an
+  asset failed. Show a designed loading/error state and load a safe
+  fallback environment.
+- Keep a known-good build checkpoint before major changes.
+
+======================================================================
+SYSTEM 32 — INPUT, CONTROL AND CAMERA BUG PREVENTION
+======================================================================
+
+- Support simultaneous multi-touch without one control stealing another
+  control's pointer.
+- Track pointer IDs independently and release every active input on
+  pointerup, pointercancel, blur, pause and scene transition.
+- Prevent stuck throttle, rudder, joystick, brake and movement inputs.
+- Do not let a UI panel or joystick accidentally trigger the control
+  underneath it.
+- Add a clear pause state that freezes simulation and releases inputs.
+- Ignore keyboard shortcuts while typing into text fields.
+- Prevent browser page scrolling, zoom gestures and accidental text
+  selection during gameplay, without blocking normal menu interaction.
+- Recalculate touch positions after orientation changes and viewport
+  resizing.
+- Make joystick return-to-centre behaviour predictable and configurable.
+- Ensure camera look cannot rotate the player/aircraft when a UI
+  interaction is intended.
+- Smooth camera transitions and prevent camera clipping through the
+  aircraft, ground, buildings and terrain.
+- Keep camera transforms independent from aircraft physics transforms.
+- Provide a reset-camera action and restore a valid camera if a target
+  becomes unavailable.
+
+======================================================================
+SYSTEM 33 — COLLISION, PHYSICS AND WORLD COORDINATION
+======================================================================
+
+- Use separate collision shapes from visible render meshes.
+- Give the human player stable ground contact, slope handling and
+  collision response.
+- Prevent walking through aircraft, buildings, walls, vehicles, seats
+  and airport barriers.
+- Prevent the player from falling through terrain, cabin floors,
+  runways, bridges and jet bridges.
+- Prevent aircraft wheels from sinking into or floating above runways.
+- Use wheel-ground contact and landing gear compression for touchdown
+  feedback.
+- Prevent aircraft from passing through buildings, terrain and other
+  aircraft during normal gameplay.
+- Add collision layers/masks for player, aircraft, environment,
+  vehicles, passengers, triggers and UI-independent interaction zones.
+- Use swept or continuous collision checks for fast-moving objects
+  where tunnelling is possible.
+- Add stable spawn points and safe respawn/recovery locations.
+- Prevent the player from spawning inside geometry or outside the
+  loaded terrain.
+- Make all interactable objects use consistent proximity and line-of-
+  sight checks.
+- Keep physics helpers invisible and prevent them from appearing in
+  screenshots or gameplay.
+
+======================================================================
+SYSTEM 34 — AIRCRAFT STATE MACHINE AND FLIGHT LOGIC
+======================================================================
+
+Implement an explicit aircraft state machine with validated transitions:
+Parked, Preflight, EngineStarting, Taxi, TakeoffRoll, Climb, Cruise,
+Descent, Approach, Landing, Rollout, TaxiToGate, Shutdown and
+Maintenance.
+
+- Block invalid transitions and explain what condition is missing.
+- Do not allow taxi movement while the aircraft is in an incompatible
+  parked/maintenance state.
+- Do not allow takeoff mode to activate without a valid runway/flight
+  state in the game.
+- Make gear, flap, spoiler, brake, engine and autopilot states
+  consistent between cockpit indicators, HUD, aircraft animation and
+  physics.
+- Avoid contradictory states, such as gear shown down while the model
+  is retracted.
+- Autopilot must be clearly enabled/disabled and must not secretly
+  override manual controls.
+- On autopilot disconnect, return control smoothly and show a clear
+  alert.
+- Ensure throttle, speed, altitude and heading displays read from the
+  same simulation state as the aircraft.
+- Add a reset-to-safe-game-state option if a mission becomes corrupted.
+- Do not implement real-world operating procedures as authoritative
+  instructions; this is an entertainment simulation.
+
+======================================================================
+SYSTEM 35 — SAVE DATA, RECOVERY AND VERSION MIGRATION
+======================================================================
+
+Create a versioned save format with schema version and validation.
+
+Save safely:
+- Player position and current mode where safe to restore.
+- Selected aircraft and livery.
+- Selected departure/destination.
+- Career, currency, reputation and achievements.
+- Mission progress and flight history.
+- Audio, graphics, camera and control preferences.
+
+Reliability requirements:
+- Save after meaningful milestones and when the player exits safely.
+- Use atomic or staged writes where supported so interrupted saves do
+  not corrupt the only save.
+- Keep a recent backup save and recover from invalid data.
+- Validate values on load; discard only invalid fields rather than
+  destroying all valid progress.
+- Migrate older save versions to newer versions.
+- Handle unavailable storage, quota errors and private browsing.
+- Never store API keys, passwords or sensitive credentials in plain
+  text or in client-side save data.
+- Show save status and a clear recovery message.
+- Add a reset-save option with a confirmation step.
+- Do not overwrite a good save with a partially initialized game state.
+
+======================================================================
+SYSTEM 36 — ASSET PIPELINE AND MISSING-ASSET HANDLING
+======================================================================
+
+- Maintain an asset manifest with stable IDs, file paths, type,
+  license/source notes, expected scale and required dependencies.
+- Validate asset paths and model loading at startup or during a
+  preflight asset check.
+- Handle missing textures, invalid GLTF/GLB files, unsupported formats
+  and failed network requests.
+- Use proper PBR texture maps when available: base color, normal,
+  roughness, metallic, ambient occlusion and emissive.
+- Preserve model scale, orientation, pivots, skeletons and animation
+  clips during import.
+- Check that character rigs have usable skeletons and that animations
+  target the correct bones.
+- Check aircraft landing gear, wheels, doors, engines and control
+  surfaces have correct pivots.
+- Use authored or properly licensed models and textures. Do not claim
+  an asset is real or licensed unless verified.
+- Prefer detailed procedural geometry to crude primitive placeholders
+  when no suitable model is available.
+- Use consistent naming and remove unused duplicate assets.
+- Compress textures and geometry appropriately for mobile while
+  retaining quality on nearby objects.
+- Add LODs that preserve silhouettes and recognizable details.
+- Do not load every high-resolution asset at once.
+
+======================================================================
+SYSTEM 37 — PERFORMANCE, DEVICE COMPATIBILITY AND THERMAL CONTROL
+======================================================================
+
+Target stable performance on mid-range Android devices, with graceful
+fallback on weaker devices and higher quality on capable devices.
+
+- Detect WebGL capability and available graphics features.
+- Handle WebGL context loss and restoration.
+- Provide a friendly message if WebGL is unavailable.
+- Use adaptive render resolution and quality scaling.
+- Set sensible limits for shadow maps, reflections, particles, NPCs,
+  traffic and visible terrain chunks.
+- Use instancing for repeated trees, lights, seats and distant objects.
+- Use distance-based simulation: distant NPCs/vehicles can use cheaper
+  updates while nearby objects remain interactive.
+- Pause or reduce background simulation when the game is hidden.
+- Avoid excessive real-time lights and expensive transparent layers.
+- Avoid giant textures and unbounded render targets.
+- Monitor frame time, memory and draw calls in a development overlay.
+- Add a thermal-friendly mode that reduces expensive effects after
+  sustained performance drops.
+- Keep touch input responsive even when visual quality is reduced.
+- Test landscape mode, aspect-ratio changes, notches, safe areas and
+  browser address-bar resizing.
+- Never claim a specific FPS unless it has actually been measured on
+  the target device.
+
+======================================================================
+SYSTEM 38 — ACCESSIBILITY, UI AND PLAYER COMFORT
+======================================================================
+
+- Use readable text sizes, strong contrast and clear labels.
+- Provide scalable HUD/UI size and adjustable control opacity.
+- Support left-handed and right-handed layouts.
+- Provide subtitles for ATC and cabin announcements.
+- Allow separate voice, alert and ambience volume settings.
+- Provide optional reduced camera shake and reduced motion.
+- Avoid flashing effects and rapid full-screen strobing.
+- Make warning colours also distinguishable through icons and text.
+- Keep menus navigable by touch and keyboard.
+- Add confirmation for destructive actions such as deleting a save.
+- Provide a clear pause, resume, restart and return-to-menu flow.
+- Ensure menus do not trap the player or hide the only way to resume.
+
+======================================================================
+SYSTEM 39 — NETWORK AND MULTIPLAYER READINESS
+======================================================================
+
+Keep the first release fully playable offline wherever possible.
+Do not make core gameplay depend on a server or login.
+
+If optional online features are later added:
+- Keep online features separate from the offline game loop.
+- Handle disconnects, timeouts, retries and stale data.
+- Validate server responses and never trust client-provided rewards.
+- Avoid exposing secrets in frontend code.
+- Do not add fake multiplayer players or claim real multiplayer when
+  only local AI traffic exists.
+- Add multiplayer only after the offline core loop is stable.
+- Clearly label AI traffic versus real online players.
+
+======================================================================
+SYSTEM 40 — QA, REGRESSION TESTS AND BUG REPORTING
+======================================================================
+
+Create a repeatable test checklist and run it after every major change.
+
+BUILD CHECKS:
+- Install dependencies from the existing lockfile.
+- Run the project's actual type-check command.
+- Run linting if configured.
+- Run production build.
+- Fix all errors introduced by the change.
+- Do not change package versions unnecessarily.
+- Do not delete configuration files to bypass errors.
+- Do not hide errors by disabling TypeScript, lint or build checks.
+
+GAMEPLAY CHECKS:
+- Main menu opens and every menu item has a working action.
+- New game and continue game both work.
+- Player can walk, stop, turn, run and interact.
+- Player cannot fall through the world or become trapped.
+- Aircraft boarding and exit points work.
+- Cabin and cockpit transitions work.
+- All camera modes work and can recover after switching.
+- Every touch control responds and releases correctly.
+- Aircraft state, physics, cockpit instruments and HUD stay in sync.
+- Warning triggers and clears under the correct simulated conditions.
+- Weather, day/night and audio settings apply correctly.
+- Passenger boarding and deboarding complete without stuck NPCs.
+- Airport selection and route planning validate selections.
+- Currency rewards and penalties are applied once, not duplicated.
+- Save and restore preserve valid progress.
+- Changing aircraft/airport does not leak memory or break controls.
+- The game remains usable after pause, resume, orientation change and
+  browser tab switching.
+
+BUG REPORT FORMAT:
+For each remaining issue, report:
+1. Reproduction steps.
+2. Expected result.
+3. Actual result.
+4. Likely cause, if known.
+5. Fix applied or next action.
+6. Whether it is blocking gameplay.
+
+Do not claim "bug-free" merely because the project builds. Report the
+tests actually run and any remaining known limitations honestly.
+
+======================================================================
+SYSTEM 41 — DEVELOPMENT ORDER AND SCOPE CONTROL
+======================================================================
+
+Do not attempt to generate every advanced feature in one unverified
+step. Work in small, integrated milestones:
+
+MILESTONE A: Stable app shell, renderer, loading/error screen, main
+menu, player movement, collision and one detailed airport scene.
+
+MILESTONE B: One detailed passenger aircraft, boarding, walkable cabin,
+cockpit, camera system and functional touch controls.
+
+MILESTONE C: Stable simplified flight physics, aircraft state machine,
+HUD, warnings, taxi, takeoff, cruise, approach and landing.
+
+MILESTONE D: Passenger boarding/deboarding, mission flow, rewards,
+airport gate assignment and save/restore.
+
+MILESTONE E: Additional airports, route planning, simulated ATC,
+weather, day/night and airport traffic.
+
+MILESTONE F: Procedural world streaming, terrain, ocean, vegetation,
+cities and distant scenery.
+
+MILESTONE G: More aircraft, detailed NPC variety, career, maintenance,
+replay, audio and advanced effects.
+
+MILESTONE H: Android browser/device testing, performance tuning,
+accessibility, regression testing and packaging readiness.
+
+At the end of each milestone:
+- Run type-check and production build.
+- Launch the app and test the changed feature.
+- Test at least one previously working feature to catch regressions.
+- Fix blockers before starting the next milestone.
+- Keep a concise change log.
+- Do not replace working systems with mock UI to save time.
+
+======================================================================
+SYSTEM 42 — FINAL DELIVERY REQUIREMENTS
+======================================================================
+
+When development is complete, provide:
+- A concise list of implemented features.
+- A list of features that are partially implemented.
+- A list of features not implemented and why.
+- Build and type-check results.
+- Device/browser tests actually performed.
+- Known bugs and limitations.
+- Controls guide.
+- How to run the project.
+- How to build/package it, only if the current toolchain supports it.
+- Asset licensing/source notes.
+- A clear statement whether the result is a browser-based Three.js
+  game, a native Unity project, or another technology.
+
+Never state that the game is fully realistic, bug-free, complete,
+multiplayer, offline, APK-ready or tested unless the evidence supports
+that exact claim.
+
+======================================================================
+FINAL MASTER INSTRUCTION TO GOOGLE AI STUDIO
+======================================================================
+
+This is a BRAND-NEW project. Start by creating the project structure
+and a minimal working application from a clean foundation.
+
+Before implementing advanced features:
+1. Confirm the framework and build environment available in Google AI
+   Studio Build Mode.
+2. Create a clean, maintainable folder structure and typed architecture.
+3. Set up the renderer, scene, camera, lighting, asset loading, input
+   handling, game state and error handling.
+4. Create a working loading screen, main menu and first playable scene.
+5. Run the available type-check and production build commands.
+6. Launch the project and fix startup, rendering and input issues.
+
+Then build the game in the milestone order described above. At the end
+of each milestone, run checks, test the new gameplay and retest at
+least one earlier feature. Do not begin a large new system while a
+blocking bug remains.
+
+Do not respond with only a plan, screenshot, mockup or suggestions.
+Create real working code in the new project. If the environment cannot
+complete the whole game in one pass, finish a stable playable vertical
+slice first, then continue in small verified stages.
+
+Never fake a successful test, claim an unimplemented feature works, or
+hide known bugs. Clearly report what was actually built and tested.

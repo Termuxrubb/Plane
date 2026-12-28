@@ -1,0 +1,663 @@
+PROJECT: INFINITE WORLD FLIGHT SIMULATOR 3D
+
+Realistic GTA-Style Open World Passenger Flight Game
+
+Act as a professional AAA game development studio, 3D game engine architect, flight simulation engineer, procedural world developer and graphics programmer.
+
+Create a fully playable, immersive, realistic 3D passenger airplane simulator with GTA-style open-world human gameplay.
+
+IMPORTANT:
+This is a GAME, not a static website, dashboard or 2D simulation.
+
+Use React, TypeScript, Three.js, React Three Fiber, WebGL and custom GLSL shaders for the playable browser-based 3D prototype. Structure the project so it can later be packaged as an Android application.
+
+Do not use static images as substitutes for actual interactive 3D environments.
+
+SYSTEM 1: INFINITE OPEN WORLD 🌍
+
+Create a massive, practically endless 3D procedural world.
+
+Procedural Terrain Generation
+
+Implement:
+
+- Perlin Noise.
+- Simplex Noise.
+- Erosion Noise.
+- Domain Warping.
+- Fractal Brownian Motion (fBm).
+- Multi-octave noise.
+- Ridged Multifractal Noise.
+- Procedural heightmaps.
+- Terrain texture generation.
+- Terrain collision.
+
+World Environment
+
+Generate:
+
+- Massive mountains.
+- Snow-covered mountains.
+- Green forests.
+- Dense jungles.
+- Deserts.
+- Valleys.
+- Hills.
+- Rivers.
+- Lakes.
+- Waterfalls.
+- Huge oceans.
+- Islands.
+- Coastal areas.
+- Villages.
+- Large cities.
+- Buildings.
+- Highways.
+- Bridges.
+- Roads.
+
+Infinite Terrain Streaming
+
+Implement a real dynamic chunk streaming system.
+
+Requirements:
+
+1. Generate terrain chunks around the player's position.
+2. Generate new chunks when the player moves.
+3. Remove distant chunks to save memory.
+4. Generate different terrain elevations.
+5. Use Level of Detail (LOD).
+6. Use distance-based rendering.
+7. Maintain terrain collision.
+8. Avoid visible gaps between terrain chunks.
+9. Avoid visible world boundaries during normal gameplay.
+10. Support high-altitude aircraft travel.
+
+The world should appear continuous when explored on foot or from an aircraft.
+
+SYSTEM 2: REALISTIC PASSENGER FLIGHT SYSTEM ✈️
+
+Create a complete interactive passenger airplane simulation.
+
+Aircraft Models
+
+Include:
+
+- Passenger jet.
+- Large wide-body passenger aircraft.
+- Regional passenger aircraft.
+- Realistic airplane body.
+- Wings.
+- Engines.
+- Tail.
+- Landing gear.
+- Windows.
+- Doors.
+- Aircraft interior.
+
+Flight Physics
+
+Implement:
+
+- Engine thrust.
+- Lift.
+- Drag.
+- Gravity.
+- Pitch.
+- Roll.
+- Yaw.
+- Rudder.
+- Elevators.
+- Ailerons.
+- Flaps.
+- Spoilers.
+- Landing gear.
+- Braking.
+- Taxiing.
+- Acceleration.
+- Takeoff.
+- Cruising.
+- Landing.
+- Stall behaviour.
+- Turbulence.
+- Wind effects.
+
+All flight controls must be connected to actual aircraft movement.
+
+Cockpit System
+
+Create a detailed 3D cockpit.
+
+Include:
+
+- Pilot seat.
+- Co-pilot seat.
+- Flight yoke.
+- Throttle.
+- Speed indicator.
+- Altimeter.
+- Compass.
+- Artificial horizon.
+- Fuel indicator.
+- Engine indicators.
+- Navigation display.
+- Landing gear indicator.
+- Flap indicator.
+- Autopilot interface.
+
+Allow the player to enter the cockpit and operate the aircraft.
+
+Passenger Cabin
+
+Create a fully modelled passenger cabin.
+
+Include:
+
+- Passenger seats.
+- Aisles.
+- Overhead compartments.
+- Cabin lighting.
+- Windows.
+- Cabin crew.
+- Passenger characters.
+- Cockpit door.
+
+Aircraft Camera
+
+Add:
+
+- Third-person chase camera.
+- Cockpit camera.
+- First-person camera.
+- Wing camera.
+- Cabin camera.
+- Cinematic camera.
+
+SYSTEM 3: GTA-STYLE HUMAN SYSTEM 👤
+
+Create a realistic 3D human character.
+
+The player must be able to explore the world independently of the airplane.
+
+Human Movement
+
+Implement:
+
+- Walking.
+- Running.
+- Jumping.
+- Turning.
+- Stopping.
+- Crouching.
+- Interacting.
+- Entering buildings.
+- Exiting buildings.
+- Climbing stairs.
+- Walking through airport terminals.
+
+Character Animation
+
+Implement:
+
+- Skeletal animation.
+- Realistic walking animation.
+- Running animation.
+- Jump animation.
+- Idle animation.
+- Turning animation.
+- Sitting animation.
+- Standing animation.
+- Entering aircraft animation.
+- Exiting aircraft animation.
+- Door interaction animation.
+
+Use smooth animation transitions and realistic movement.
+
+Third-Person Gameplay
+
+Create:
+
+- Third-person follow camera.
+- First-person camera.
+- Smooth camera rotation.
+- Character collision.
+- Ground detection.
+- Camera collision.
+- Character movement physics.
+
+Human Appearance
+
+Add:
+
+- Pilot uniforms.
+- Casual outfits.
+- Airport staff uniforms.
+- Different character models.
+- Different hairstyles.
+- Character selection.
+
+NPC SYSTEM
+
+Generate realistic AI-controlled NPCs.
+
+Include:
+
+- Passengers.
+- Pilots.
+- Cabin crew.
+- Airport employees.
+- Ground crew.
+- Security personnel.
+- Pedestrians.
+
+NPCs should walk, stand, sit and interact with their surroundings.
+
+SYSTEM 4: AIRCRAFT AND HUMAN INTERACTION
+
+Create seamless transitions between walking and flying.
+
+Gameplay:
+
+1. Player spawns at an airport.
+2. Player walks around the airport.
+3. Player approaches a passenger aircraft.
+4. Player interacts with the aircraft entrance.
+5. Player enters the aircraft.
+6. Player walks through the passenger cabin.
+7. Player enters the cockpit.
+8. Player sits in the pilot seat.
+9. Player starts the aircraft.
+10. Player takes off.
+11. Player flies across the open world.
+12. Player lands at another airport.
+13. Player exits the aircraft.
+14. Player walks around the destination airport.
+
+Do not replace these interactions with static menu screens.
+
+SYSTEM 5: REALISTIC GRAPHICS ENGINE
+
+Implement:
+
+PBR Materials
+
+- Physically Based Rendering.
+- Metallic materials.
+- Roughness.
+- Realistic aircraft paint.
+- Glass materials.
+- Metal materials.
+- Wet ground materials.
+
+Terrain Shaders
+
+- Procedural terrain textures.
+- Erosion noise.
+- Multi-layer terrain blending.
+- Grass.
+- Rock.
+- Sand.
+- Snow.
+
+Ocean Shader
+
+- Custom GLSL wave shader.
+- Animated waves.
+- Multiple wave frequencies.
+- Water reflections.
+- Foam.
+- Fresnel effect.
+- Realistic water colors.
+
+Atmospheric Rendering
+
+- Atmospheric scattering.
+- Rayleigh scattering.
+- Mie scattering.
+- Volumetric-style clouds.
+- Atmospheric fog.
+- Realistic sky.
+
+Post Processing
+
+- Motion blur.
+- Color grading.
+- Bloom.
+- Ambient occlusion.
+- Depth of field.
+- Dynamic shadows.
+- Reflections.
+
+SYSTEM 6: AIRPORT ENVIRONMENT
+
+Create large realistic international airports.
+
+Include:
+
+- Airport terminals.
+- Runways.
+- Taxiways.
+- Hangars.
+- Control towers.
+- Boarding gates.
+- Passenger lounges.
+- Check-in areas.
+- Baggage systems.
+- Airport vehicles.
+- Parking areas.
+- Ground crew.
+
+Allow the player to walk inside the airport terminal.
+
+SYSTEM 7: MOBILE GAME CONTROLS
+
+The game must support LANDSCAPE orientation.
+
+Human Controls
+
+- Left virtual joystick for movement.
+- Right virtual joystick for camera.
+- Run button.
+- Jump button.
+- Interact button.
+- Enter/exit aircraft button.
+
+Aircraft Controls
+
+- Pitch controls.
+- Roll controls.
+- Yaw controls.
+- Throttle.
+- Flaps.
+- Landing gear.
+- Brakes.
+- Camera switch.
+
+All controls must work on touchscreens.
+
+Also support keyboard and mouse for development testing.
+
+SYSTEM 8: HUD
+
+Create a premium aviation game HUD.
+
+Display:
+
+- Passenger count.
+- Speed.
+- Altitude.
+- Fuel.
+- Heading.
+- Aircraft status.
+- Mini-map.
+- Current destination.
+- Flight distance.
+- Mission status.
+
+Create a clean, realistic aviation-inspired interface.
+
+SYSTEM 9: SOUND
+
+Implement:
+
+- Aircraft engine sound.
+- Engine startup.
+- Engine shutdown.
+- Wind.
+- Turbulence.
+- Cabin ambience.
+- Footsteps.
+- Airport announcements.
+- Passenger sounds.
+- Landing sounds.
+- Rain.
+- Thunder.
+
+Use positional 3D audio where possible.
+
+SYSTEM 10: MOBILE OPTIMIZATION
+
+Optimize for Android devices.
+
+Include:
+
+- Low graphics.
+- Medium graphics.
+- High graphics.
+- Dynamic resolution.
+- Terrain LOD.
+- Object pooling.
+- Frustum culling.
+- GPU instancing.
+- Texture optimization.
+- Memory management.
+- Efficient shadows.
+
+Do not load the complete infinite world into memory.
+
+DEVELOPMENT PRIORITIES
+
+Build in working development stages.
+
+PHASE 1:
+Create the 3D open world, airport, passenger airplane, human player, walking, running, jumping and third-person camera.
+
+PHASE 2:
+Implement aircraft interaction, cockpit, flight physics, takeoff, cruising and landing.
+
+PHASE 3:
+Implement procedural infinite terrain, mountains, forests, rivers, islands and oceans.
+
+PHASE 4:
+Implement realistic human animations, NPCs, passenger cabin and airport activities.
+
+PHASE 5:
+Implement PBR materials, erosion noise, ocean shaders, atmospheric scattering, clouds and cinematic graphics.
+
+PHASE 6:
+Implement mobile controls, optimization and Android packaging.
+
+STRICT REQUIREMENTS
+
+- Every visible interactive button must work.
+- Do not create fake functionality.
+- Do not create only a static visual preview.
+- Use actual interactive 3D models.
+- Maintain consistent world coordinates and physics.
+- Keep code modular.
+- Handle errors properly.
+- Make the first playable build functional before expanding.
+- Never claim an unfinished feature is implemented.
+- Do not sacrifice gameplay functionality for screenshots.
+
+FINAL OBJECTIVE
+
+Create a realistic, immersive, practically endless open-world passenger aviation game.
+
+The player must be able to walk like a GTA-style character, explore airports, board passenger aircraft, enter the cockpit, fly across mountains, forests, oceans and cities, land at distant airports, exit the aircraft and freely explore the new location.
+
+The game must feel like a real 3D open-world aviation experience.
+
+START BUILDING THE FIRST PLAYABLE VERSION NOW.WORLD FLIGHT SIMULATOR 3D
+
+VERSION 0.2 – REALISTIC GRAPHICS & OPEN WORLD UPGRADE
+
+Continue developing the existing project. Do not recreate the project from scratch.
+
+GRAPHICS TARGET
+
+Target: High-quality realistic graphics with balanced FPS on mid-range Android devices.
+
+Prioritize visual quality while maintaining smooth gameplay.
+
+1. ADVANCED PROCEDURAL TERRAIN
+
+Upgrade the existing terrain generator.
+
+Implement:
+
+- Multi-octave Perlin noise.
+- Simplex noise.
+- Erosion-inspired terrain formations.
+- Domain warping.
+- Mountain ridges.
+- Realistic valleys.
+- Forest terrain.
+- Snow mountain biomes.
+- Desert biomes.
+- Coastal biomes.
+- Procedural terrain texturing.
+
+Implement dynamic terrain chunks:
+
+- Generate chunks around player and aircraft.
+- Unload distant chunks.
+- Smooth LOD transitions.
+- Prevent visible terrain gaps.
+- Maintain collision on nearby terrain.
+
+2. REALISTIC PBR GRAPHICS
+
+Upgrade all 3D materials.
+
+Implement:
+
+- Physically based materials.
+- Metallic and roughness properties.
+- Realistic airplane paint.
+- Aircraft glass.
+- Realistic airport concrete.
+- Wet runway materials.
+- Terrain material blending.
+- Grass, rock, sand and snow textures.
+
+3. ATMOSPHERIC ENVIRONMENT
+
+Implement:
+
+- Rayleigh atmospheric scattering.
+- Mie scattering.
+- Realistic sky gradients.
+- Sunlight.
+- Dynamic clouds.
+- Atmospheric fog.
+- Cloud shadows where practical.
+- Sunrise and sunset.
+- Day and night cycle.
+
+4. REALISTIC OCEAN
+
+Create a custom animated GLSL water shader.
+
+Include:
+
+- Multiple wave frequencies.
+- Animated wave normals.
+- Fresnel reflections.
+- Ocean depth coloring.
+- Coastal foam.
+- Water movement.
+- Realistic sunlight reflections.
+
+5. CINEMATIC POST PROCESSING
+
+Implement:
+
+- Motion blur.
+- Color grading.
+- Bloom.
+- Ambient occlusion.
+- Distance fog.
+- Anti-aliasing.
+- Realistic shadows.
+- Improved lighting.
+
+Keep post-processing quality adaptive.
+
+6. AIRCRAFT VISUAL UPGRADE
+
+Improve the existing passenger airplane.
+
+Add:
+
+- Detailed fuselage.
+- Realistic wings.
+- Engine fan geometry.
+- Landing gear animations.
+- Aircraft windows.
+- Cockpit glass.
+- Navigation lights.
+- Aircraft reflections.
+- Flaps and control surface animations.
+
+7. HUMAN PLAYER UPGRADE
+
+Improve the existing human character.
+
+Add:
+
+- Better human proportions.
+- Realistic 3D character model.
+- Walking animation.
+- Running animation.
+- Jumping animation.
+- Idle animation.
+- Smooth camera following.
+- Character shadows.
+
+Preserve existing movement and interaction functionality.
+
+8. PERFORMANCE OPTIMIZATION
+
+Target balanced performance on mid-range Android phones.
+
+Implement:
+
+- Adaptive resolution.
+- Dynamic LOD.
+- GPU instancing.
+- Frustum culling.
+- Object pooling.
+- Texture compression.
+- Optimized shadows.
+- Efficient terrain streaming.
+- Memory management.
+
+Provide three graphics presets:
+
+LOW:
+Optimized lighting, shadows and textures.
+
+MEDIUM:
+Balanced graphics and performance.
+
+HIGH:
+Enhanced textures, shadows, lighting and post-processing.
+
+Default graphics setting: HIGH, with adaptive quality if performance drops.
+
+9. MOBILE LANDSCAPE SUPPORT
+
+Maintain landscape orientation.
+
+Keep all mobile controls functional and properly positioned.
+
+Ensure the HUD does not cover important game visuals.
+
+10. IMPORTANT DEVELOPMENT RULES
+
+- Preserve all existing working features.
+- Do not break aircraft physics.
+- Do not remove the human character.
+- Do not replace interactive 3D objects with static images.
+- Do not introduce non-functional buttons.
+- Avoid unnecessary heavy assets.
+- Check performance and memory usage.
+- Fix existing runtime and TypeScript errors.
+- Implement features instead of merely displaying mockups.
+
+FINAL TARGET
+
+Upgrade the current game into a visually impressive realistic open-world passenger flight simulator with detailed terrain, aircraft, humans, oceans, atmospheric lighting and smooth mobile gameplay.
+
+Start with the highest-impact graphics improvements and verify each feature in the playable preview.

@@ -1,0 +1,6 @@
+{
+  "name": "AeroWorld 3D",
+  "description": "Real-time 3D commercial passenger flight simulator with open-world exploration, detailed airliner fleet, glass cockpit, on-foot boarding, dynamic weather, day/night lighting, and career missions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
